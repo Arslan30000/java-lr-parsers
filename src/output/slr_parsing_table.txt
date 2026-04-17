@@ -1,0 +1,33 @@
+Conflicts: 1
+Conflict at state 7, terminal else: r(Stmt -> if Expr then Stmt) vs s8
+
+State I0
+ ACTION: {other=s1, if=s2}
+ GOTO: {Stmt=3}
+State I1
+ ACTION: {$=r(Stmt -> other), else=r(Stmt -> other)}
+ GOTO: {}
+State I2
+ ACTION: {id=s4}
+ GOTO: {Expr=5}
+State I3
+ ACTION: {$=acc}
+ GOTO: {}
+State I4
+ ACTION: {then=r(Expr -> id)}
+ GOTO: {}
+State I5
+ ACTION: {then=s6}
+ GOTO: {}
+State I6
+ ACTION: {other=s1, if=s2}
+ GOTO: {Stmt=7}
+State I7
+ ACTION: {$=r(Stmt -> if Expr then Stmt), else=s8}
+ GOTO: {}
+State I8
+ ACTION: {other=s1, if=s2}
+ GOTO: {Stmt=9}
+State I9
+ ACTION: {$=r(Stmt -> if Expr then Stmt else Stmt), else=r(Stmt -> if Expr then Stmt else Stmt)}
+ GOTO: {}

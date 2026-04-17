@@ -1,0 +1,55 @@
+Conflicts: 2
+Conflict at state 14, terminal else: s15 vs r(Stmt -> if Expr then Stmt)
+Conflict at state 14, terminal else: r(Stmt -> if Expr then Stmt) vs s15
+
+State I0
+ ACTION: {other=s1, if=s2}
+ GOTO: {Stmt=3}
+State I1
+ ACTION: {$=r(Stmt -> other)}
+ GOTO: {}
+State I2
+ ACTION: {id=s4}
+ GOTO: {Expr=5}
+State I3
+ ACTION: {$=acc}
+ GOTO: {}
+State I4
+ ACTION: {then=r(Expr -> id)}
+ GOTO: {}
+State I5
+ ACTION: {then=s6}
+ GOTO: {}
+State I6
+ ACTION: {other=s7, if=s8}
+ GOTO: {Stmt=9}
+State I7
+ ACTION: {$=r(Stmt -> other), else=r(Stmt -> other)}
+ GOTO: {}
+State I8
+ ACTION: {id=s4}
+ GOTO: {Expr=10}
+State I9
+ ACTION: {$=r(Stmt -> if Expr then Stmt), else=s11}
+ GOTO: {}
+State I10
+ ACTION: {then=s12}
+ GOTO: {}
+State I11
+ ACTION: {other=s1, if=s2}
+ GOTO: {Stmt=13}
+State I12
+ ACTION: {other=s7, if=s8}
+ GOTO: {Stmt=14}
+State I13
+ ACTION: {$=r(Stmt -> if Expr then Stmt else Stmt)}
+ GOTO: {}
+State I14
+ ACTION: {$=r(Stmt -> if Expr then Stmt), else=s15}
+ GOTO: {}
+State I15
+ ACTION: {other=s7, if=s8}
+ GOTO: {Stmt=16}
+State I16
+ ACTION: {$=r(Stmt -> if Expr then Stmt else Stmt), else=r(Stmt -> if Expr then Stmt else Stmt)}
+ GOTO: {}

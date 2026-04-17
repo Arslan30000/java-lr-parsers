@@ -1,0 +1,4 @@
+SLR states: 10
+LR1 states: 17
+SLR conflicts: 1
+LR1 conflicts: 2

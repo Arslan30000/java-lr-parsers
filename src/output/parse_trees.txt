@@ -1,0 +1,52 @@
+=== SLR parse tree for: if id then other ===
+└── Stmt
+    ├── if
+    ├── Expr
+    │   └── id
+    ├── then
+    └── Stmt
+        └── other
+
+=== SLR parse tree for: if id then if id then other else other ===
+└── Stmt
+    ├── if
+    ├── Expr
+    │   └── id
+    ├── then
+    └── Stmt
+        ├── if
+        ├── Expr
+        │   └── id
+        ├── then
+        ├── Stmt
+        │   └── other
+        ├── else
+        └── Stmt
+            └── other
+
+=== LR1 parse tree for: if id then other ===
+└── Stmt
+    ├── if
+    ├── Expr
+    │   └── id
+    ├── then
+    └── Stmt
+        └── other
+
+=== LR1 parse tree for: if id then if id then other else other ===
+└── Stmt
+    ├── if
+    ├── Expr
+    │   └── id
+    ├── then
+    └── Stmt
+        ├── if
+        ├── Expr
+        │   └── id
+        ├── then
+        ├── Stmt
+        │   └── other
+        ├── else
+        └── Stmt
+            └── other
+

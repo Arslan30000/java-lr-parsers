@@ -1,0 +1,44 @@
+I0:
+  Stmt -> • other
+  Stmt -> • if Expr then Stmt
+  StmtPrime -> • Stmt
+  Stmt -> • if Expr then Stmt else Stmt
+
+I1:
+  Stmt -> other •
+
+I2:
+  Stmt -> if • Expr then Stmt
+  Stmt -> if • Expr then Stmt else Stmt
+  Expr -> • id
+
+I3:
+  StmtPrime -> Stmt •
+
+I4:
+  Expr -> id •
+
+I5:
+  Stmt -> if Expr • then Stmt
+  Stmt -> if Expr • then Stmt else Stmt
+
+I6:
+  Stmt -> if Expr then • Stmt
+  Stmt -> • other
+  Stmt -> • if Expr then Stmt
+  Stmt -> if Expr then • Stmt else Stmt
+  Stmt -> • if Expr then Stmt else Stmt
+
+I7:
+  Stmt -> if Expr then Stmt •
+  Stmt -> if Expr then Stmt • else Stmt
+
+I8:
+  Stmt -> • other
+  Stmt -> if Expr then Stmt else • Stmt
+  Stmt -> • if Expr then Stmt
+  Stmt -> • if Expr then Stmt else Stmt
+
+I9:
+  Stmt -> if Expr then Stmt else Stmt •
+

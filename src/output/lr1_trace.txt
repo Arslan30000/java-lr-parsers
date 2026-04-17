@@ -1,0 +1,37 @@
+=== LR1 parse for: if id then other ===
+1 | [0] | if id then other $ | s2
+2 | [0, if, 2] | id then other $ | s4
+3 | [0, if, 2, id, 4] | then other $ | r(Expr -> id)
+4 | [0, if, 2, Expr, 5] | then other $ | s6
+5 | [0, if, 2, Expr, 5, then, 6] | other $ | s7
+6 | [0, if, 2, Expr, 5, then, 6, other, 7] | $ | r(Stmt -> other)
+7 | [0, if, 2, Expr, 5, then, 6, Stmt, 9] | $ | r(Stmt -> if Expr then Stmt)
+8 | [0, Stmt, 3] | $ | acc
+
+=== LR1 parse for: if id then if id then other else other ===
+1 | [0] | if id then if id then other else other $ | s2
+2 | [0, if, 2] | id then if id then other else other $ | s4
+3 | [0, if, 2, id, 4] | then if id then other else other $ | r(Expr -> id)
+4 | [0, if, 2, Expr, 5] | then if id then other else other $ | s6
+5 | [0, if, 2, Expr, 5, then, 6] | if id then other else other $ | s8
+6 | [0, if, 2, Expr, 5, then, 6, if, 8] | id then other else other $ | s4
+7 | [0, if, 2, Expr, 5, then, 6, if, 8, id, 4] | then other else other $ | r(Expr -> id)
+8 | [0, if, 2, Expr, 5, then, 6, if, 8, Expr, 10] | then other else other $ | s12
+9 | [0, if, 2, Expr, 5, then, 6, if, 8, Expr, 10, then, 12] | other else other $ | s7
+10 | [0, if, 2, Expr, 5, then, 6, if, 8, Expr, 10, then, 12, other, 7] | else other $ | r(Stmt -> other)
+11 | [0, if, 2, Expr, 5, then, 6, if, 8, Expr, 10, then, 12, Stmt, 14] | else other $ | s15
+12 | [0, if, 2, Expr, 5, then, 6, if, 8, Expr, 10, then, 12, Stmt, 14, else, 15] | other $ | s7
+13 | [0, if, 2, Expr, 5, then, 6, if, 8, Expr, 10, then, 12, Stmt, 14, else, 15, other, 7] | $ | r(Stmt -> other)
+14 | [0, if, 2, Expr, 5, then, 6, if, 8, Expr, 10, then, 12, Stmt, 14, else, 15, Stmt, 16] | $ | r(Stmt -> if Expr then Stmt else Stmt)
+15 | [0, if, 2, Expr, 5, then, 6, Stmt, 9] | $ | r(Stmt -> if Expr then Stmt)
+16 | [0, Stmt, 3] | $ | acc
+
+=== LR1 parse for: if then other ===
+1 | [0] | if then other $ | s2
+2 | [0, if, 2] | then other $ | error
+
+=== LR1 parse for: if id else other ===
+1 | [0] | if id else other $ | s2
+2 | [0, if, 2] | id else other $ | s4
+3 | [0, if, 2, id, 4] | else other $ | error
+
